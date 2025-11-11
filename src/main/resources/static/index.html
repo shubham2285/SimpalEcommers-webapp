@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simpal E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- NAVBAR -->
+<header class="nav">
+    <div class="nav-left">
+        <div class="logo">🛍️ <span class="brand">Simpal</span></div>
+        <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search products, e.g. 'headphones'">
+            <button id="searchBtn">Search</button>
+        </div>
+    </div>
+    <div class="nav-right">
+        <button id="adminBtn" class="btn ghost" onclick="location.href='admin.html'">Admin</button>
+        <button id="cartToggle" class="btn">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Discover Great Products</h1>
+        <p>Fast, simple & beautiful shopping experience — powered by your local Spring Boot backend.</p>
+        <div class="hero-actions">
+            <button onclick="scrollToCategories()" class="btn primary">Shop by Category</button>
+            <button onclick="scrollToFeatured()" class="btn ghost">See Featured</button>
+        </div>
+    </div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2cfc4d4a1a2b7f25f8f692802f4517b2" alt="shopping hero">
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section">
+    <div class="container">
+        <h2>Categories</h2>
+        <div id="categoryGrid" class="grid grid-4"></div>
+    </div>
+</section>
+
+<!-- FEATURED / PRODUCTS -->
+<section id="featured" class="section bg-light">
+    <div class="container">
+        <div class="section-head">
+            <h2>Featured Products</h2>
+            <select id="filterCategory" class="filter">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+        <div id="productGrid" class="grid grid-4"></div>
+        <p id="noProducts" class="muted" style="display:none">No products found.</p>
+    </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-head">
+        <h3>Your Cart</h3>
+        <button onclick="toggleCart()" class="close">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">Total: ₹ <span id="cartTotal">0</span></div>
+        <div class="cart-actions">
+            <button class="btn ghost" onclick="clearCart()">Clear</button>
+            <button class="btn primary" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>initHome()</script>
+</body>
+</html>

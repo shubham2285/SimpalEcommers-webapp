@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <h1>🛍️ Simple E-Commerce</h1>
+    <a href="index.html">Home</a>
+</nav>
+
+<main>
+    <h2>Products in Category</h2>
+    <div id="product-list" class="grid"></div>
+</main>
+
+<script src="script.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const categoryId = params.get("id");
+    loadProducts(categoryId);
+</script>
+</body>
+</html>
